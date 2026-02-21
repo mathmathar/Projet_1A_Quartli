@@ -1,0 +1,31 @@
+@startuml
+
+actor Joueur
+
+rectangle "Jouer une partie"{
+	Joueur --- (Jouer la partie)
+	(Se connecter / S'inscrire)<.."<<inclut>>"(Jouer la partie)
+}
+
+rectangle Historique{
+	Joueur --- (Consulter une partie)
+	Joueur --- (Rechercher un joueur)
+	Joueur --- (Consulter le classement des joueurs)
+	(Rechercher un joueur)"<<étend>>"..>(Consulter une partie)
+	(Rechercher un joueur)"<<étend>>"..>(Consulter le classement des joueurs)
+}
+
+rectangle Paramètre{
+	Joueur ------ (Modifier les paramètres du jeu)
+	Joueur ------ (Modifier les informations d'un joueur)
+}
+
+rectangle Règle{
+	Joueur ------ (Accéder aux différentes parties de la règle)
+}
+
+rectangle Crédit{
+	Joueur --- (Consulter les crédits)
+}
+
+@enduml

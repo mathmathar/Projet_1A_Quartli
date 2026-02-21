@@ -1,0 +1,388 @@
+<local:MasquerLaBarreDeNavigation xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                                  xmlns:local="clr-namespace:Quantik"
+                                  x:Class="Quantik.Historique"
+                                  xmlns:conv="clr-namespace:Quantik.Convertisseur"
+                                  BackgroundColor="{DynamicResource FondEcran}">
+
+    <ContentPage.Resources>
+        <conv:BoolInverseur x:Key="BoolInverseur"/>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="100, *"
+          ColumnDefinitions="Auto, *, Auto">
+        <AbsoluteLayout HeightRequest="200">
+            <Rectangle Fill="{DynamicResource FondEcran1}"
+                       AbsoluteLayout.LayoutBounds="0, 0.52, 400, 105"
+                       AbsoluteLayout.LayoutFlags="PositionProportional"/>
+        </AbsoluteLayout>
+        <Border BackgroundColor="{DynamicResource FondEcran1}"
+                Padding="10"
+                StrokeThickness="0"
+                Grid.Row="0"
+                Grid.ColumnSpan="3"
+                WidthRequest="1200">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,0,50"/>
+            </Border.StrokeShape>
+            <Label Text="Historique"
+                   FontSize="52"
+                   FontAttributes="Bold"
+                   TextColor="{DynamicResource TextCouleur}"
+                   HorizontalOptions="Center"
+                   TextDecorations="Underline"/>
+        </Border>
+
+        <Button Text="Menu"
+                FontSize="38"
+                Style="{StaticResource Bouton}"
+                WidthRequest="300"
+                HeightRequest="75"
+                Margin="0,15,0,0"
+                Clicked="Menu"/>
+
+        <StackLayout Grid.Row="1" Grid.Column="0"
+                     BackgroundColor="{DynamicResource FondEcran1}"
+                     Padding="10"
+                     Spacing="200">
+
+            <StackLayout Grid.Row="1"
+                         Grid.Column="0"
+                         BackgroundColor="{DynamicResource FondEcran1}"
+                         Margin="0,40,0,0"
+                         Padding="50"
+                         Spacing="50">
+
+                <Button Text="Global" Style="{StaticResource Bouton}"
+                        Clicked="AfficherPartieButton"/>
+                <Button Text="Joueur&#10;   VS &#10;Joueur" Style="{StaticResource Bouton}" 
+                        Clicked="AfficherPartieVSJoueurButton"/>
+                <Button Text="Joueur&#10;   VS &#10;Robot" Style="{StaticResource Bouton}"
+                        Clicked="AfficherPartieVSRobotButton"/>
+
+                <Button Text="Joueur"
+                        Style="{StaticResource Bouton}"
+                        Clicked="AfficherJoueurs"/>
+
+            </StackLayout>
+        </StackLayout>
+
+        <StackLayout Grid.Row="1" Grid.Column="1"
+                     Padding="20" Spacing="20">
+
+            <ListView x:Name="afficherPartie"
+                      IsVisible="True"
+                      ItemsSource="{Binding Parties}" Grid.Row="1">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Border BackgroundColor="{DynamicResource FondEcran}"
+                                        Stroke="Black"
+                                        StrokeThickness="2"
+                                        Padding="10"
+                                        Margin="10">
+                                <Grid ColumnDefinitions="*, *, *">
+                                    <StackLayout x:Name="VuePartie"
+                                                 Grid.Column="0">
+                                        <Label>
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{Binding Joueur1.Pseudonyme}" 
+                                                          FontAttributes="Bold"
+                                                          TextColor="{DynamicResource Noir2}"/>
+                                                    <Span Text="{Binding Joueur1.Couleur, StringFormat=' ({0}) '}" 
+                                                          FontAttributes="Bold"
+                                                          TextColor="{DynamicResource Noir2}"/>
+                                                    <Span Text=" VS " 
+                                                          FontAttributes="Bold"
+                                                          TextColor="{DynamicResource Noir2}"/>
+                                                    <Span Text="{Binding Joueur2.Pseudonyme}" 
+                                                          FontAttributes="Bold"
+                                                          TextColor="{DynamicResource Noir2}"/>
+                                                    <Span Text="{Binding Joueur2.Couleur, StringFormat=' ({0}) '}" 
+                                                          FontAttributes="Bold"
+                                                          TextColor="{DynamicResource Noir2}"/>
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+
+                                        <Label>
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="Nombre de coup : " 
+                                                          TextColor="{DynamicResource Noir2}"/>
+                                                    <Span Text="{Binding NbCoupsJoues}"
+                                                          TextColor="{DynamicResource Noir2}"/>
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+
+
+                                        <Label IsVisible="{Binding PartieFinie}"
+                                               Text="{Binding JoueurCourrant.Pseudonyme, StringFormat='Gagnant : {0}'}"
+                                               TextColor="{DynamicResource Noir2}"/>
+
+                                        <Label IsVisible="{Binding PartieFinie, Converter={StaticResource BoolInverseur}}"
+                                               Text="La partie n'est pas encore finie"
+                                               TextColor="{DynamicResource Noir2}"/>
+
+                                    </StackLayout>
+                                    
+                                    <StackLayout Grid.Column="1"
+                                                 WidthRequest="150"
+                                                 VerticalOptions="Center">
+                                        <Button Text="Supprimer"
+                                                Style="{StaticResource Bouton}"
+                                                Clicked="SupprimerPartie"/>
+                                    </StackLayout>
+                                    
+                                    <StackLayout Grid.Column="2"
+                                                 WidthRequest="150"
+                                                 VerticalOptions="Center">
+                                        <Button IsVisible="{Binding PartieFinie}"
+                                                Text="Voir Plateau" 
+                                                Style="{StaticResource Bouton}"
+                                                Clicked="VoirPlateau"/>
+                                        <Button IsVisible="{Binding PartieFinie, Converter={StaticResource BoolInverseur}}" 
+                                                Text="Reprendre"
+                                                Style="{StaticResource Bouton}"
+                                                Clicked="ReprendrePartie"/>
+                                    </StackLayout>
+                                </Grid>
+
+                            </Border>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+ 
+            
+            <ListView x:Name="afficherPartieVSJoueur"
+                IsVisible="False"
+                ItemsSource="{Binding PartiesVSJoueur}" Grid.Row="1">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Border BackgroundColor="{DynamicResource FondEcran}"
+                                    Stroke="Black"
+                                    StrokeThickness="2"
+                                    Padding="10"
+                                    Margin="10">
+                                <Grid ColumnDefinitions="*, *, *">
+                                    <StackLayout IsVisible="True"
+                                                 x:Name="VuePartie"
+                                                 Grid.Column="0">
+                                        <Label>
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{Binding Joueur1.Pseudonyme}" 
+                                                          FontAttributes="Bold"
+                                                          TextColor="{DynamicResource Noir2}"/>
+                                                    <Span Text="{Binding Joueur1.Couleur, StringFormat=' ({0}) '}" 
+                                                          FontAttributes="Bold"
+                                                          TextColor="{DynamicResource Noir2}"/>
+                                                    <Span Text=" VS " 
+                                                          TextColor="{DynamicResource Noir2}"
+                                                          FontAttributes="Bold"/>
+                                                    <Span Text="{Binding Joueur2.Pseudonyme}" 
+                                                          TextColor="{DynamicResource Noir2}"
+                                                          FontAttributes="Bold"/>
+                                                    <Span Text="{Binding Joueur2.Couleur, StringFormat=' ({0}) '}" 
+                                                          FontAttributes="Bold"
+                                                          TextColor="{DynamicResource Noir2}"/>
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+
+                                        <Label>
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="Nombre de coup : " 
+                                                          TextColor="{DynamicResource Noir2}"/>
+                                                    <Span Text="{Binding NbCoupsJoues}" 
+                                                          TextColor="{DynamicResource Noir2}"/>
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+
+
+                                        <Label IsVisible="{Binding PartieFinie}"
+                                               Text="{Binding JoueurCourrant.Pseudonyme, StringFormat='Gagnant : {0}'}"
+                                               TextColor="{DynamicResource Noir2}"/>
+
+                                        <Label IsVisible="{Binding PartieFinie, Converter={StaticResource BoolInverseur}}"
+                               Text="La partie n'est pas encore fini"
+                                               TextColor="{DynamicResource Noir2}"/>
+
+                                    </StackLayout>
+                                    <StackLayout Grid.Column="1"
+                                         WidthRequest="150"
+                                         VerticalOptions="Center">
+                                        <Button Text="Supprimer"
+                                            Style="{StaticResource Bouton}"
+                                            Clicked="SupprimerPartie"/>
+                                    </StackLayout>
+
+                                    <StackLayout Grid.Column="2"
+                                         WidthRequest="150"
+                                         VerticalOptions="Center">
+                                        <Button IsVisible="{Binding PartieFinie}"
+                                            Text="Voir Plateau" 
+                                            Style="{StaticResource Bouton}"
+                                            Clicked="VoirPlateau"/>
+                                        <Button IsVisible="{Binding PartieFinie, Converter={StaticResource BoolInverseur}}" 
+                                            Text="Reprendre"
+                                            Style="{StaticResource Bouton}"
+                                            Clicked="ReprendrePartie"/>
+                                    </StackLayout>
+                                </Grid>
+
+                            </Border>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+
+            <ListView x:Name="afficherPartieVSRobot"
+                      IsVisible="False"
+                      ItemsSource="{Binding PartiesVSRobot}" Grid.Row="1">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Border BackgroundColor="{DynamicResource FondEcran}"
+                                    Stroke="Black"
+                                    StrokeThickness="2"
+                                    Padding="10"
+                                    Margin="10">
+                                <Grid ColumnDefinitions="*, *, *"
+                      >
+                                    <StackLayout IsVisible="True"
+                                                 x:Name="VuePartie"
+                                                 Grid.Column="0">
+                                        <Label>
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{Binding Joueur1.Pseudonyme}" 
+                                                          TextColor="{DynamicResource Noir2}"
+                                                          FontAttributes="Bold"/>
+                                                    <Span Text="{Binding Joueur1.Couleur, StringFormat=' ({0}) '}" 
+                                                          TextColor="{DynamicResource Noir2}"
+                                                          FontAttributes="Bold"/>
+                                                    <Span Text=" VS " 
+                                                          TextColor="{DynamicResource Noir2}"
+                                                          FontAttributes="Bold"/>
+                                                    <Span Text="{Binding Joueur2.Pseudonyme}" 
+                                                          TextColor="{DynamicResource Noir2}"
+                                                          FontAttributes="Bold"/>
+                                                    <Span Text="{Binding Joueur2.Couleur, StringFormat=' ({0}) '}" 
+                                                          TextColor="{DynamicResource Noir2}"
+                                                          FontAttributes="Bold"/>
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+
+                                        <Label>
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="Nombre de coup : "
+                                                          TextColor="{DynamicResource Noir2}"/>
+                                                    <Span Text="{Binding NbCoupsJoues}" 
+                                                          TextColor="{DynamicResource Noir2}"/>
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+
+
+                                        <Label IsVisible="{Binding PartieFinie}"
+                                               Text="{Binding JoueurCourrant.Pseudonyme, StringFormat='Gagnant : {0}'}"
+                                               TextColor="{DynamicResource Noir2}"/>
+
+                                        <Label IsVisible="{Binding PartieFinie, Converter={StaticResource BoolInverseur}}"
+                                               Text="La partie n'est pas encore fini"
+                                               TextColor="{DynamicResource TextCouleur}"/>
+
+                                    </StackLayout>
+                                    <StackLayout Grid.Column="1"
+                                                 WidthRequest="150"
+                                                 VerticalOptions="Center">
+                                        <Button Text="Supprimer"
+                                                Style="{StaticResource Bouton}"
+                                                Clicked="SupprimerPartie"/>
+                                    </StackLayout>
+
+                                    <StackLayout Grid.Column="2"
+                                                 WidthRequest="150"
+                                                 VerticalOptions="Center">
+                                        <Button IsVisible="{Binding PartieFinie}"
+                                                Text="Voir Plateau" 
+                                                Style="{StaticResource Bouton}"
+                                                Clicked="VoirPlateau"/>
+                                        <Button IsVisible="{Binding PartieFinie, Converter={StaticResource BoolInverseur}}" 
+                                                Text="Reprendre"
+                                                Style="{StaticResource Bouton}"
+                                                Clicked="ReprendrePartie"/>
+                                    </StackLayout>
+                                </Grid>
+
+                            </Border>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <ListView x:Name="afficherJoueurs"
+                      IsVisible="False"
+                      ItemsSource="{Binding JoueursExistant}" Grid.Row="1">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Border BackgroundColor="{DynamicResource FondEcran}"
+                                    Stroke="Black"
+                                    StrokeThickness="2"
+                                    Padding="10"
+                                    Margin="10">
+                                <Grid ColumnDefinitions="*, *">
+                                    <StackLayout x:Name="VuePartie"
+                                     Grid.Column="0">
+                                        <Label>
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="Pseudonyme : " 
+                                                          TextColor="{DynamicResource Noir2}"/>
+                                                    <Span Text="{Binding Pseudonyme}" 
+                                                          TextColor="{DynamicResource Noir2}"
+                                                          FontAttributes="Bold"/>
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+
+                                        <Label>
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="Nombre de partie : " 
+                                                          TextColor="{DynamicResource Noir2}"/>
+                                                    <Span Text="{Binding NbParties}"
+                                                          TextColor="{DynamicResource Noir2}"/>
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                    </StackLayout>
+
+                                    <StackLayout Grid.Column="1"
+                                                 WidthRequest="150"
+                                                 VerticalOptions="Center">
+                                        <Button Text="Supprimer"
+                                                Style="{StaticResource Bouton}"
+                                                Clicked="SupprimerJoueur"/>
+                                    </StackLayout>
+                                </Grid>
+
+                            </Border>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackLayout>
+    </Grid>
+</local:MasquerLaBarreDeNavigation>

@@ -1,0 +1,9 @@
+	Les jeux de société non numériques sont des activités qui sont moins pratiquées actuellement parce que chaque personne monopolise beaucoup de son temps au numérique, à travers la télévision, les réseaux sociaux, les plateformes de vidéo en ligne… Cependant, le numérique apporte une révolution aux jeux traditionnels. Les jeux de société numérisés rencontres plus de succès, car ils permettent notamment qu'une personne joue sans une autre personne, avec une machine, et de calculer de nouvelles solutions aux jeux.
+
+	Nous concevons une version numérique du jeu de société ¼ŀi (à prononcer Quartli) publié en 2019.
+	Le but du jeu est de gagner. Pour cela, il faut être le premier joueur à placer une quatrième pièce différente des autres pièces dans une ligne, dans une colonne ou dans une région du plateau. Deux joueurs ou deux équipes s'affrontent. Chaque joueur ou chaque équipe possède huit pièces : deux sphères, deux cylindres, deux cubes et deux cônes.
+
+
+
+
+

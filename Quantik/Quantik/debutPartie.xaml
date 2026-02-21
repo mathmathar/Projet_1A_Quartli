@@ -1,0 +1,689 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:MasquerLaBarreDeNavigation xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+			                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+			                      xmlns:local="clr-namespace:Quantik"
+			                      x:Class="Quantik.DebutPartie"
+                                  BackgroundColor="{DynamicResource FondEcran}">
+
+    <Grid RowDefinitions="100, *"
+          ColumnDefinitions="Auto, *, Auto">
+        <AbsoluteLayout HeightRequest="200">
+            <Rectangle Fill="{DynamicResource FondEcran1}"
+                       AbsoluteLayout.LayoutBounds="0, 0.52, 400, 105"
+                       AbsoluteLayout.LayoutFlags="PositionProportional"/>
+        </AbsoluteLayout>
+        <Border BackgroundColor="{DynamicResource FondEcran1}"
+                Padding="10"
+                StrokeThickness="0"
+                Grid.Row="0"
+                Grid.ColumnSpan="3"
+                WidthRequest="1200">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,0,50"/>
+            </Border.StrokeShape>
+            <Label Text="Jouer"
+                   FontSize="52"
+                   FontAttributes="Bold" 
+                   TextColor="{DynamicResource TextCouleur}"
+                   HorizontalOptions="Center" 
+                   TextDecorations="Underline"/>
+        </Border>
+
+        <Button Text="Menu"
+                FontSize="38"
+                Style="{StaticResource Bouton}"
+                WidthRequest="300"
+                HeightRequest="75"
+                Margin="0,15,0,0"
+                Clicked="Menu"/>
+
+        <StackLayout Grid.Row="1" 
+                     Grid.Column="0"
+                     BackgroundColor="{DynamicResource FondEcran1}">
+
+            <StackLayout Margin="0,230,0,0"
+                         Padding="50"
+                         Spacing="200">
+                <Button Text="Joueur&#10;    VS&#10;Joueur"
+                        Style="{StaticResource Bouton}"
+                        Clicked="JoueurContreJoueur"/>
+
+                <Button Text="Joueur&#10;    VS&#10;Robot"
+                        Style="{StaticResource Bouton}"
+                        Clicked="JoueurContreRobot"/>
+            </StackLayout>
+        </StackLayout>
+
+
+
+
+        <StackLayout Grid.Row="1"
+                     Grid.Column="1"
+                     Padding="20"
+                     Spacing="30">
+
+            <Grid BindingContext="{Binding GestionnaireDeJoueurEnInitialisation}">
+                <Border Stroke="{StaticResource Noir}"
+                        StrokeThickness="3"
+                        BackgroundColor="{DynamicResource FondEcran}"
+                        StrokeShape="RoundRectangle 30"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Fill"
+                        Margin="10"
+                        Padding="0,0,0,20"
+                        IsVisible="True"
+                        x:Name="VueJoueurContreJoueur">
+
+                    <StackLayout Spacing="20">
+                        <Border BackgroundColor="{DynamicResource FondEcran1}"
+                                StrokeThickness="0"
+                                Stroke="{StaticResource Noir}"
+                                Padding="10">
+                            <Grid ColumnDefinitions="*,Auto,*">
+                                <Label Grid.Column="0"
+                                       Text="Joueur"
+                                       FontSize="28"
+                                       FontAttributes="Bold"
+                                       TextColor="{DynamicResource TextCouleur}"
+                                       BackgroundColor="{DynamicResource FondEcran1}"
+                                       HorizontalTextAlignment="Center"
+                                       HorizontalOptions="Center"/>
+
+                                <Label Grid.Column="1"
+                                       Text="VS"
+                                       FontSize="26"
+                                       FontAttributes="Bold"
+                                       TextColor="{DynamicResource TextCouleur}"
+                                       HorizontalOptions="Center"/>
+
+                                <Label Grid.Column="2"
+                                       Text="Joueur"
+                                       FontSize="28"
+                                       FontAttributes="Bold"
+                                       TextColor="{DynamicResource TextCouleur}"
+                                       BackgroundColor="{DynamicResource FondEcran1}"
+                                       HorizontalTextAlignment="Center"
+                                       HorizontalOptions="Center"/>
+                            </Grid>
+                        </Border>
+
+
+                        <Grid ColumnDefinitions="*,Auto,*"
+                              RowDefinitions="Auto,Auto">
+                            <StackLayout Grid.Column="0" 
+                                         Spacing="10"
+                                         Margin="0,10,0,0"
+                                         BindingContext="{Binding Joueur1}">
+                                <Border BackgroundColor="{DynamicResource FondEcran1}"
+                                        StrokeThickness="2"
+                                        Stroke="{StaticResource Noir}"
+                                        Padding="10">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="0,0,0,50"/>
+                                    </Border.StrokeShape>
+                                    <Label Text="Pseudonyme :"
+                                           FontAttributes="Bold"
+                                           HorizontalTextAlignment="Center"/>
+                                </Border>
+
+                                <Border Stroke="{StaticResource Noir2}"
+                                        StrokeThickness="2"                                                                                
+                                        x:Name="BordureDuChoixDuPseudonymeDuPremierJoueur">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="5,5,5,5"/>
+                                    </Border.StrokeShape>
+                                    <Entry Text="{Binding Pseudonyme}"
+                                           Placeholder="Entrez un nom"
+                                           BackgroundColor="{StaticResource Blanc}"
+                                           TextColor="{StaticResource Noir2}"
+                                           HorizontalTextAlignment="Center"
+                                           FontAttributes="Bold"
+                                           ClearButtonVisibility="WhileEditing"
+                                           x:Name="PseudonymeDuPremierJoueur"/>
+                                </Border>
+
+                                <Border Stroke="{StaticResource Noir2}"
+                                        StrokeThickness="2"
+                                        BackgroundColor="{StaticResource Beige}"
+                                        StrokeShape="RoundRectangle 10"
+                                        WidthRequest="270"
+                                        HorizontalOptions="Center"
+                                        IsVisible="false"
+                                        x:Name="BordureConfirmationPseudonymePremierJoueur">
+                                    <HorizontalStackLayout Spacing="20"
+                                                           Padding="10, 0">
+                                        <HorizontalStackLayout>
+                                            <CheckBox Color="{StaticResource Noir}"
+                                                        x:Name="AnnulerPseudonymePremierJoueur"
+                                                        CheckedChanged="AnnulerPseudonymeChoisiPremierJoueur"/>
+                                            <Label Text="Annuler"
+                                                   VerticalTextAlignment="Center"/>
+                                        </HorizontalStackLayout>
+                                        <HorizontalStackLayout>
+                                            <CheckBox Color="{StaticResource Noir}"
+                                                      x:Name="ConfirmerPseudonymePremierJoueur"
+                                                      CheckedChanged="ConfirmerPseudonymeChoisiPremierJoueur"/>
+                                            <Label Text="Confirmer"
+                                                   VerticalTextAlignment="Center"/>
+                                        </HorizontalStackLayout>
+                                    </HorizontalStackLayout>
+                                </Border>
+                                
+                                <Border Stroke="{StaticResource Noir2}"
+                                        StrokeThickness="2"
+                                        BackgroundColor="{StaticResource Beige}"
+                                        StrokeShape="RoundRectangle 10"
+                                        WidthRequest="270"
+                                        HorizontalOptions="Center"
+                                        IsVisible="false"
+                                        x:Name="MessagePseudonymeIncorrectPremierJoueur">
+                                    <Grid>
+                                        <HorizontalStackLayout Spacing="20"
+                                                               Padding="10, 0"
+                                                               IsVisible="false"
+                                                               x:Name="PseudonymeInterditPremierJoueur">
+                                            <Label Text="Vous ne pouvez pas utiliser les pseudonymes nul et Robot."
+                                                   WidthRequest="270"
+                                                   HeightRequest="40"/>
+                                        </HorizontalStackLayout>
+                                        <HorizontalStackLayout Spacing="20"
+                                                               Padding="10, 0"
+                                                               IsVisible="false"
+                                                               x:Name="PseudonymeDejaUtilisePremierJoueur">
+                                            <Label Text="Vous ne devez pas utiliser le pseudonyme d'un autre joueur."
+                                                   WidthRequest="270"
+                                                   HeightRequest="40"/>
+                                        </HorizontalStackLayout>
+                                    </Grid>
+                                </Border>
+                                
+                                <Border Stroke="{StaticResource Noir2}"
+                                        StrokeThickness="3"
+                                        BackgroundColor="{DynamicResource FondEcran}"
+                                        StrokeShape="RoundRectangle 20"
+                                        Padding="15"
+                                        WidthRequest="250"
+                                        Margin="0,30,0,0"
+                                        HorizontalOptions="Center"
+                                        x:Name="BordureDuChoixDeLaCouleurDuPremierJoueur">
+                                    <VerticalStackLayout Spacing="10">
+                                        <Label Text="Choisir la couleur :"
+                                               FontAttributes="Bold"
+                                               FontSize="16"
+                                               HorizontalOptions="Center" />
+
+                                        <HorizontalStackLayout Spacing="10">
+                                            <CheckBox Color="{StaticResource Noir}"
+                                                      x:Name="CouleurDuPremierJoueurBordeaux"
+                                                      CheckedChanged="CouleurPremierJoueurBordeauxChoisi"
+                                                      IsChecked="{Binding CouleurBordeaux}"/>
+                                            <Label Text="Pièce Bordeaux"
+                                                   VerticalTextAlignment="Center"/>
+                                        </HorizontalStackLayout>
+
+                                        <HorizontalStackLayout Spacing="10">
+                                            <CheckBox Color="{StaticResource Noir}"
+                                                      x:Name="CouleurDuPremierJoueurBeige"
+                                                      CheckedChanged="CouleurPremierJoueurBeigeChoisi"
+                                                      IsChecked="{Binding CouleurBeige}"/>
+                                            <Label Text="Pièce Beige" 
+                                                   VerticalTextAlignment="Center"/>
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </StackLayout>
+
+                            <StackLayout Grid.Column="1"
+                                        VerticalOptions="Center"
+                                        HorizontalOptions="Center"
+                                        Spacing="10"
+                                        Margin="0,40,0,0">
+                                <Label Text="VS"
+                                        HorizontalTextAlignment="Center"
+                                        FontSize="26"
+                                        FontAttributes="Bold"
+                                        TextColor="{DynamicResource TextCouleur}"/>
+
+                                <Border Stroke="{StaticResource Noir2}"
+                                        StrokeThickness="3"
+                                        BackgroundColor="{DynamicResource FondEcran}"
+                                        StrokeShape="RoundRectangle 20"
+                                        Padding="15"
+                                        HorizontalOptions="Center"
+                                        Margin="40,30,40,0"
+                                        WidthRequest="200"
+                                        IsVisible="false"
+                                        x:Name="PseudonymesNonDifferentsPremierJoueurEtSecondJoueur">
+                                    <HorizontalStackLayout Padding="5, 0">
+                                        <Label Text="Vous devez utiliser un pseudonyme différent de celui de votre adversaire."
+                                               WidthRequest="170"
+                                               HeightRequest="55"/>
+                                    </HorizontalStackLayout>
+                                </Border>
+
+                                <Border Stroke="{StaticResource Noir2}"
+                                        StrokeThickness="3"
+                                        BackgroundColor="{DynamicResource FondEcran}"
+                                        StrokeShape="RoundRectangle 20"
+                                        Padding="15"
+                                        HorizontalOptions="Center"
+                                        Margin="40,30,40,0"
+                                        WidthRequest="200"
+                                        x:Name="BordureDuChoixDesCouleursAleatoires">
+                                    <VerticalStackLayout Spacing="10">
+                                        <VerticalStackLayout Spacing="10">
+                                            <Label Text="Couleurs aléatoires"
+                                                    FontAttributes="Bold"
+                                                    FontSize="16"
+                                                    HorizontalOptions="Center"/>
+                                            <CheckBox Color="{StaticResource Noir}"
+                                                        HorizontalOptions="Center"
+                                                        x:Name="CouleursAleatoiresJoueurContreJoueur"
+                                                        CheckedChanged="CouleursAleatoiresJoueurContreJoueurChoisi"/>
+                                        </VerticalStackLayout>
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <Border Stroke="{StaticResource Noir2}"
+                                        StrokeThickness="3"
+                                        BackgroundColor="{DynamicResource FondEcran}"
+                                        StrokeShape="RoundRectangle 20"
+                                        Padding="15"
+                                        HorizontalOptions="Center"
+                                        Margin="40,40,40,0"
+                                        WidthRequest="300"
+                                        x:Name="BordureDuChoixDuJoueurQuiCommenceLaPartieJoueurContreJoueur">
+                                    <VerticalStackLayout Spacing="10">
+                                        <VerticalStackLayout Spacing="10">
+                                            <Label Text="Joueur qui commence la partie"
+                                                   FontAttributes="Bold"
+                                                   FontSize="16"
+                                                   HorizontalOptions="Center"/>
+                                            <HorizontalStackLayout Spacing="10">
+                                                <CheckBox Color="{StaticResource Noir}"
+                                                          HorizontalOptions="Center"
+                                                          x:Name="JoueurPremierCommenceLaPartie"
+                                                          CheckedChanged="JoueurPremierCommenceLaPartieChoisi"/>
+                                                <Label Text="Joueur 1"
+                                                        VerticalTextAlignment="Center"/>
+                                            </HorizontalStackLayout>
+                                            <HorizontalStackLayout Spacing="10">
+                                                <CheckBox Color="{StaticResource Noir}"
+                                                          HorizontalOptions="Center"
+                                                          x:Name="JoueurSecondCommenceLaPartie"
+                                                          CheckedChanged="JoueurSecondCommenceLaPartieChoisi"/>
+                                                <Label Text="Joueur 2"
+                                                        VerticalTextAlignment="Center"/>
+                                            </HorizontalStackLayout>
+                                        </VerticalStackLayout>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </StackLayout>
+
+                            <StackLayout Grid.Column="2" 
+                                        Spacing="10"
+                                        Margin="0,10,0,0"
+                                        BindingContext="{Binding Joueur2}">
+                                <Border BackgroundColor="{DynamicResource FondEcran1}"
+                                        Stroke="{StaticResource Noir}"
+                                        StrokeThickness="2"
+                                        Padding="10">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="0,0,50,0"/>
+                                    </Border.StrokeShape>
+                                    <Label Text="Pseudonyme :"
+                                            FontAttributes="Bold"
+                                            HorizontalTextAlignment="Center"/>
+                                </Border>
+                                <Border Stroke="{StaticResource Noir2}"
+                                        StrokeThickness="2"
+                                        x:Name="BordureDuChoixDuPseudonymeDuSecondJoueur">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="5,5,5,5"/>
+                                    </Border.StrokeShape>
+                                    <Entry Text="{Binding Pseudonyme}"
+                                        Placeholder="Entrez un nom"
+                                        BackgroundColor="{StaticResource Blanc}"
+                                        TextColor="{StaticResource Noir2}"
+                                        HorizontalTextAlignment="Center"
+                                        FontAttributes="Bold"
+                                        ClearButtonVisibility="WhileEditing"
+                                        x:Name="PseudonymeDuSecondJoueur"/>
+                                </Border>
+
+                                <Border Stroke="{StaticResource Noir2}"
+                                        StrokeThickness="2"
+                                        BackgroundColor="{StaticResource Beige}"
+                                        StrokeShape="RoundRectangle 10"                                 
+                                        WidthRequest="270"
+                                        HorizontalOptions="Center"
+                                        IsVisible="false"
+                                        x:Name="BordureConfirmationPseudonymeSecondJoueur">
+                                    <HorizontalStackLayout Spacing="20"
+                                                           Padding="10, 0">
+                                        <HorizontalStackLayout>
+                                            <CheckBox Color="{StaticResource Noir}"
+                                                      x:Name="AnnulerPseudonymeSecondJoueur"
+                                                      CheckedChanged="AnnulerPseudonymeChoisiSecondJoueur"/>
+                                            <Label Text="Annuler" 
+                                                   VerticalTextAlignment="Center"/>
+                                        </HorizontalStackLayout>
+                                        <HorizontalStackLayout>
+                                            <CheckBox Color="{StaticResource Noir}"
+                                                      x:Name="ConfirmerPseudonymeSecondJoueur"
+                                                      CheckedChanged="ConfirmerPseudonymeChoisiSecondJoueur"/>
+                                            <Label Text="Confirmer" 
+                                                   VerticalTextAlignment="Center"/>
+                                        </HorizontalStackLayout>
+                                    </HorizontalStackLayout>
+                                </Border>
+                                
+                                <Border Stroke="{StaticResource Noir2}"
+                                        StrokeThickness="2"
+                                        BackgroundColor="{StaticResource Beige}"
+                                        StrokeShape="RoundRectangle 10"
+                                        WidthRequest="270"
+                                        HorizontalOptions="Center"
+                                        IsVisible="false"
+                                        x:Name="MessagePseudonymeIncorrectSecondJoueur">
+                                    <Grid>
+                                        <HorizontalStackLayout Spacing="20"
+                                                               Padding="10, 0"
+                                                               IsVisible="false"
+                                                               x:Name="PseudonymeInterditSecondJoueur">
+                                            <Label Text="Vous ne pouvez pas utiliser les pseudonymes nul et Robot."
+                                                   WidthRequest="270"
+                                                   HeightRequest="40"/>
+                                        </HorizontalStackLayout>
+                                        <HorizontalStackLayout Spacing="20"
+                                                               Padding="10, 0"
+                                                               IsVisible="false"
+                                                               x:Name="PseudonymeDejaUtiliseSecondJoueur">
+                                            <Label Text="Vous ne devez pas utiliser le pseudonyme d'un autre joueur."
+                                                   WidthRequest="270"
+                                                   HeightRequest="40"/>
+                                        </HorizontalStackLayout>
+                                    </Grid>
+                                </Border>
+                                
+                                <Border Stroke="{StaticResource Noir2}"
+                                        StrokeThickness="3"
+                                        BackgroundColor="{DynamicResource FondEcran}"
+                                        StrokeShape="RoundRectangle 20"
+                                        Padding="15"
+                                        WidthRequest="250"
+                                        HorizontalOptions="Center"
+                                        Margin="0,30,0,0"
+                                        x:Name="BordureDuChoixDeLaCouleurDuSecondJoueur">
+                                    <VerticalStackLayout Spacing="10">
+
+                                        <Label Text="Choisir la couleur :" 
+                                                FontAttributes="Bold"
+                                                FontSize="16"
+                                                HorizontalOptions="Center" />
+
+                                        <HorizontalStackLayout Spacing="10">
+                                            <CheckBox Color="{StaticResource Noir}"
+                                                        x:Name="CouleurDuSecondJoueurBordeaux"
+                                                        CheckedChanged="CouleurSecondJoueurBordeauxChoisi"
+                                                        IsChecked="{Binding CouleurBordeaux}"/>
+                                            <Label Text="Pièce Bordeaux"
+                                                    VerticalTextAlignment="Center"/>
+                                        </HorizontalStackLayout>
+
+                                        <HorizontalStackLayout Spacing="10">
+                                            <CheckBox Color="{StaticResource Noir}"
+                                                        x:Name="CouleurDuSecondJoueurBeige"
+                                                        CheckedChanged="CouleurSecondJoueurBeigeChoisi"
+                                                        IsChecked="{Binding CouleurBeige}"/>
+                                            <Label Text="Pièce Beige" 
+                                                    VerticalTextAlignment="Center"/>
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </StackLayout>
+
+                        </Grid>
+                    </StackLayout>
+                </Border>
+
+                <Border Stroke="{StaticResource Noir}"
+                        StrokeThickness="3"
+                        BackgroundColor="{DynamicResource FondEcran}"
+                        StrokeShape="RoundRectangle 30"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Fill"
+                        Margin="10,50,10,0"
+                        Padding="0,0,0,50"
+                        IsVisible="False"
+                        x:Name="VueJoueurContreRobot">
+
+                    <StackLayout Spacing="20">
+                        <Border BackgroundColor="{DynamicResource FondEcran1}"
+                                StrokeThickness="0"
+                                Stroke="{StaticResource Noir}"
+                                Padding="10">
+                            <Grid ColumnDefinitions="*,Auto,*">
+                                <Label Grid.Column="0"
+                                        Text="Joueur"
+                                        FontSize="28"
+                                        FontAttributes="Bold"
+                                        TextColor="{DynamicResource TextCouleur}"
+                                        BackgroundColor="{DynamicResource FondEcran1}"
+                                        HorizontalTextAlignment="Center"
+                                        HorizontalOptions="Center"/>
+
+                                <Label Grid.Column="1"
+                                        Text="VS"
+                                        FontSize="26"
+                                        FontAttributes="Bold"
+                                        TextColor="{DynamicResource TextCouleur}"
+                                        HorizontalOptions="Center"/>
+
+                                <Label Grid.Column="2"
+                                       Text="Robot"
+                                       FontSize="28"
+                                       FontAttributes="Bold"
+                                       TextColor="{DynamicResource TextCouleur}"
+                                       BackgroundColor="{DynamicResource FondEcran1}"
+                                       HorizontalTextAlignment="Center"
+                                       HorizontalOptions="Center"/>
+                            </Grid>
+                        </Border>
+
+
+                        <Grid ColumnDefinitions="*,Auto,*"
+                              RowDefinitions="Auto,Auto"
+                              BindingContext="{Binding Joueur}">
+                            <StackLayout Grid.Column="0" 
+                                         Spacing="10"
+                                         Margin="0,40,0,0">
+                               
+
+                                <Border Stroke="{StaticResource Noir2}"
+                                        StrokeThickness="3"
+                                        BackgroundColor="{DynamicResource FondEcran}"
+                                        StrokeShape="RoundRectangle 20"
+                                        Padding="15"
+                                        WidthRequest="300"
+                                        Margin="0,70,0,0"
+                                        HorizontalOptions="Center"
+                                        x:Name="BordureDuChoixDeLaCouleurDuJoueur">
+                                    <VerticalStackLayout Spacing="10">
+                                        <Label Text="Choisir la couleur :" 
+                                               FontAttributes="Bold"
+                                               FontSize="16"
+                                               HorizontalOptions="Center" />
+
+                                        <HorizontalStackLayout Spacing="10">
+                                            <CheckBox Color="{StaticResource Noir}"
+                                                      x:Name="CouleurDuJoueurBordeaux"
+                                                      CheckedChanged="CouleurDuJoueurBordeauxChoisi"
+                                                      IsChecked="{Binding CouleurBordeaux}"/>
+                                            <Label Text="Pièce Bordeaux" 
+                                                   VerticalTextAlignment="Center"/>
+                                        </HorizontalStackLayout>
+
+                                        <HorizontalStackLayout Spacing="10">
+                                            <CheckBox Color="{StaticResource Noir}"
+                                                      x:Name="CouleurDuJoueurBeige"
+                                                      CheckedChanged="CouleurDuJoueurBeigeChoisi"
+                                                      IsChecked="{Binding CouleurBeige}"/>
+                                            <Label Text="Pièce Beige"
+                                                   VerticalTextAlignment="Center"/>
+                                        </HorizontalStackLayout>
+                                        
+                                        <HorizontalStackLayout Spacing="10">                                            
+                                            <CheckBox Color="{StaticResource Noir}"                                                    
+                                                      x:Name="CouleursAleatoiresJoueurContreRobot"
+                                                      CheckedChanged="CouleursAleatoiresJoueurContreRobotChoisi"/>
+                                            <Label Text="Aléatoire"                                               
+                                                   VerticalTextAlignment="Center"/>
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </StackLayout>
+
+                            <StackLayout Grid.Column="1" 
+                                         Spacing="10"
+                                         Margin="0,40,0,0">
+                                <Border BackgroundColor="{DynamicResource FondEcran1}"
+                                        StrokeThickness="2"
+                                        Stroke="{StaticResource Noir}"
+                                        Padding="10"
+                                        WidthRequest="300">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="50,50,50,50"/>
+                                    </Border.StrokeShape>
+                                    <Label Text="Pseudonyme :"
+                                           FontAttributes="Bold"
+                                           HorizontalTextAlignment="Center"/>
+                                </Border>
+                                <Border Stroke="{StaticResource Noir2}"
+                                        StrokeThickness="2"                                                                                
+                                        x:Name="BordureDuChoixDuPseudonymeDuJoueur">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="5,5,5,5"/>
+                                    </Border.StrokeShape>
+                                    <Entry Text="{Binding Pseudonyme}"
+                                           Placeholder="Entrez un nom"
+                                           BackgroundColor="{StaticResource Blanc}"
+                                           TextColor="{StaticResource Noir2}"
+                                           HorizontalTextAlignment="Center"
+                                           FontAttributes="Bold"
+                                           ClearButtonVisibility="WhileEditing"
+                                           x:Name="PseudonymeDuJoueur"/>
+                                </Border>
+
+                                <Border Stroke="{StaticResource Noir2}"
+                                        StrokeThickness="2"
+                                        BackgroundColor="{StaticResource Beige}"
+                                        StrokeShape="RoundRectangle 10"                                 
+                                        WidthRequest="270"
+                                        HorizontalOptions="Center"
+                                        IsVisible="false"
+                                        x:Name="BordureConfirmationPseudonymeJoueur">
+                                    <HorizontalStackLayout Spacing="20"
+                                                           Padding="10, 0">
+                                        <HorizontalStackLayout>
+                                            <CheckBox Color="{StaticResource Noir}"
+                                                      x:Name="AnnulerPseudonymeJoueur"
+                                                      CheckedChanged="AnnulerPseudonymeChoisiJoueur"/>
+                                            <Label Text="Annuler" 
+                                                   VerticalTextAlignment="Center"/>
+                                        </HorizontalStackLayout>
+                                        <HorizontalStackLayout>
+                                            <CheckBox Color="{StaticResource Noir}"
+                                                      x:Name="ConfirmerPseudonymeJoueur"
+                                                      CheckedChanged="ConfirmerPseudonymeChoisiJoueur"/>
+                                            <Label Text="Confirmer" 
+                                                   VerticalTextAlignment="Center"/>
+                                        </HorizontalStackLayout>
+                                    </HorizontalStackLayout>
+                                </Border>
+
+                                <Border Stroke="{StaticResource Noir2}"
+                                        StrokeThickness="2"
+                                        BackgroundColor="{StaticResource Beige}"
+                                        StrokeShape="RoundRectangle 10"
+                                        WidthRequest="270"
+                                        HorizontalOptions="Center"
+                                        IsVisible="false"
+                                        x:Name="MessagePseudonymeIncorrectJoueur">
+                                    <Grid>
+                                        <HorizontalStackLayout Spacing="20"
+                                                               Padding="10, 0"
+                                                               IsVisible="false"
+                                                               x:Name="PseudonymeInterditJoueur">
+                                            <Label Text="Vous ne pouvez pas utiliser les pseudonymes nul et Robot."
+                                                   WidthRequest="270"
+                                                   HeightRequest="40"/>
+                                        </HorizontalStackLayout>
+                                        <HorizontalStackLayout Spacing="20"
+                                                               Padding="10, 0"
+                                                               IsVisible="false"
+                                                               x:Name="PseudonymeDejaUtiliseJoueur">
+                                            <Label Text="Vous ne devez pas utiliser le pseudonyme d'un autre joueur."
+                                                   WidthRequest="270"
+                                                   HeightRequest="40"/>
+                                        </HorizontalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </StackLayout>
+
+                            <StackLayout Grid.Column="2"
+                                         VerticalOptions="Center"
+                                         HorizontalOptions="Center"
+                                         Spacing="10">
+
+                                <Border Stroke="{StaticResource Noir2}"
+                                        StrokeThickness="3"
+                                        BackgroundColor="{DynamicResource FondEcran}"
+                                        StrokeShape="RoundRectangle 20"
+                                        Padding="15"
+                                        HorizontalOptions="Center"
+                                        Margin="40,80,40,0"
+                                        WidthRequest="225"
+                                        x:Name="BordureDuChoixDuJoueurQuiCommenceLaPartieJoueurContreRobot">
+                                    <VerticalStackLayout Spacing="10">
+                                        <VerticalStackLayout Spacing="10">
+                                            <Label Text="Joueur qui commence&#10;la partie :"
+                                                   FontAttributes="Bold"
+                                                   FontSize="16"
+                                                   HorizontalOptions="Center"/>
+                                            <HorizontalStackLayout Spacing="10">
+                                                <CheckBox Color="{StaticResource Noir}"
+                                                          HorizontalOptions="Center"
+                                                          x:Name="JoueurCommenceLaPartie"
+                                                          CheckedChanged="JoueurCommenceLaPartieChoisi"/>
+                                                <Label Text="Joueur 1"
+                                                       VerticalTextAlignment="Center"/>
+                                            </HorizontalStackLayout>
+                                            <HorizontalStackLayout Spacing="10">
+                                                <CheckBox Color="{StaticResource Noir}"
+                                                          HorizontalOptions="Center"
+                                                          x:Name="RobotCommenceLaPartie"
+                                                          CheckedChanged="RobotCommenceLaPartieChoisi"/>
+                                                <Label Text="Robot"
+                                                       VerticalTextAlignment="Center"/>
+                                            </HorizontalStackLayout>
+                                        </VerticalStackLayout>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </StackLayout>
+
+                            
+
+                        </Grid>
+                    </StackLayout>
+                </Border>
+            </Grid>
+
+            <Button Text="COMMENCER"
+                    Style="{StaticResource BoutonInverse}"
+                    Padding="10"
+                    WidthRequest="800"
+                    Clicked="CommencerLaPartie"/>
+        </StackLayout>
+    </Grid>
+</local:MasquerLaBarreDeNavigation>

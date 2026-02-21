@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:MasquerLaBarreDeNavigation xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Quantik"
+             x:Class="Quantik.Regle"
+             BackgroundColor="{DynamicResource FondEcran}">
+
+    <Grid RowDefinitions="100,*,100" ColumnDefinitions="Auto,*,Auto" >
+
+        <Rectangle Background="{DynamicResource FondEcran}" 
+                   Grid.Column="0"
+                   Grid.Row="0" 
+                   Grid.ColumnSpan="5" 
+                   Grid.RowSpan="5"></Rectangle>
+        <Border BackgroundColor="{DynamicResource FondEcran1}"
+                Padding="10" 
+                StrokeThickness="0" 
+                Grid.Row="0" 
+                Grid.ColumnSpan="3"
+                WidthRequest="1200">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0, 0, 0, 50"/>
+            </Border.StrokeShape>
+            <Label Text="REGLE" FontSize="52" 
+                   FontAttributes="Bold" 
+                   TextColor="{DynamicResource TextCouleur}"
+                   HorizontalOptions="Center" 
+                   TextDecorations="Underline"/>
+        </Border>
+
+        <VerticalStackLayout Grid.Column="0" 
+                             Grid.Row="0" 
+                             Grid.RowSpan="4" 
+                             Spacing="50" 
+                             BackgroundColor="{DynamicResource FondEcran1}" 
+                             Padding="50">
+            <Button Text="Menu"
+                    FontSize="38" 
+                    Style="{StaticResource Bouton}"
+                    WidthRequest="300"
+                    HeightRequest="75"
+                    Clicked="Menu"/>
+            
+            <Button Text="Contenu" 
+                    FontSize="38" 
+                    Style="{StaticResource Bouton}"
+                    WidthRequest="300"
+                    HeightRequest="75"
+                    Margin="0,100,0,0"
+                    Clicked="ScrollContenu"/>
+            
+            <Button Text="Déroulement"
+                    FontSize="38" 
+                    Style="{StaticResource Bouton}"
+                    WidthRequest="300"
+                    HeightRequest="75"
+                    Clicked="ScrollDeroulement"/>
+            
+            <Button Text="Fin de partie"
+                    FontSize="38" 
+                    Style="{StaticResource Bouton}"
+                    WidthRequest="300"
+                    HeightRequest="75"
+                    Clicked="ScrollFinDePartie"/>
+            
+            <Button Text="Exemples"
+                    FontSize="38" 
+                    Style="{StaticResource Bouton}"
+                    WidthRequest="300"
+                    HeightRequest="75"
+                    Clicked="ScrollExemple"/>
+            
+
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" Grid.Column="1">
+            <ScrollView Margin="10"
+                        x:Name="ScrollView">
+                <VerticalStackLayout Grid.Column="1" 
+                                     Padding="20" 
+                                     Spacing="20">
+
+                    <!--volume-->
+                    <Border x:Name="ContenuSection" 
+                            Stroke="Black" 
+                            StrokeThickness="3">
+                        <VerticalStackLayout Background="LightGrey" 
+                                             Padding="50" 
+                                             Spacing="25">
+                                             
+                            <Label Text="Contenu :" FontSize="30" FontAttributes="Bold"/>
+                            <Label Text="- Un plateau divisé en quatre régions (carrés de quatre emplacements)." FontSize="20"/>
+                            <Label Text="- Huit pièces foncées (deux sphères, deux cylindres, deux cubes et deux cônes)." FontSize="20"/>
+                            <Label Text="- Huit pièces claires (deux sphères, deux cylindres, deux cubes et deux cônes)." FontSize="20"/>
+                            <Image Source="contenu_plateau.png" WidthRequest="800"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <!--theme-->
+
+                   
+                    <!--joueur-->
+                    <Border x:Name="DeroulementSection" 
+                            Stroke="Black" 
+                            StrokeThickness="3">
+                        <VerticalStackLayout Background="LightGrey" 
+                                             Padding="50" 
+                                             Spacing="25">
+                            <Label Text="Déroulement :" 
+                                   FontSize="30" 
+                                   FontAttributes="Bold"/>
+
+                            <Label Text="À son tour, chacun doit placer l’une de ses pièces sur un emplacement vide du plateau (exemple 1).
+                                   &#10;Il est interdit de poser une forme dans une ligne, une colonne ou une région dans laquelle cette même forme a déjà été posée par l’adversaire (exemples 2 et 3).
+                                   &#10;Par contre il est possible de poser une forme dans une ligne, colonne ou région dans laquelle cette même forme a déjà été posée par soi-même (exemples 2 et 3). 
+                                   &#10;Cas particulier : si un coup est autorisé par ses propres pièces et en même temps interdit par une (ou des) pièce (ou pièces) de son adversaire, alors ce coup est interdit (exemple 3)."
+                                   FontSize="20"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border x:Name="FinDePartieSection" Stroke="Black" StrokeThickness="3">
+                        <VerticalStackLayout Background="LightGrey" Padding="50" Spacing="25">
+                            <Label Text="Fin de partie :" FontSize="30" FontAttributes="Bold"/>
+                            <Label Text="Trois fins sont possibles lors d'une partie :
+                                   &#10; - le joueur qui a posé en premier la quatrième forme différente d’une ligne, colonne ou région, remporte immédiatement la partie. Peu importe à qui appartiennent les autres pièces de cette ligne, colonne ou région (exemple 3).
+                                   &#10; - si l'un des deux joueurs ne peut plus jouer, l'autre joueur remporte la partie.
+                                   &#10; - si toutes les pièces sont posées sur le plateau, sans qu'il n'y est un gagnant, la partie est une égalité."
+                                   FontSize="20"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border x:Name="ExempleSection" Stroke="Black" StrokeThickness="3">
+                        <VerticalStackLayout Background="LightGrey" Padding="50" Spacing="25">
+                            <Label Text="Exemples :" FontSize="30" FontAttributes="Bold"/>
+                            <Label Text="Exemple 1" FontSize="25" FontAttributes="Bold"/>
+                            <Label Text="Les joueurs beige et bordeaux s'affrontent. Le joueur beige a déjà placé un cube. C'est au tour du joueur bordeaux de jouer. Il souhaite poser une sphère. Il a le droit de la poser sur n'importe quel point vert."
+                                   FontSize="20"/>
+                            <Image Source="coup_jouable_1.png" WidthRequest="400"/>
+                            <Label Text="Cependant il se ravise et souhaite désormais placer un cube lui aussi." 
+                                   FontSize="20"/>
+                            
+                            <Label Text="Exemple 2" FontSize="25" FontAttributes="Bold"/>
+                            <Label Text="Le joueur bordeaux ne peut pas jouer son cube sur les points rouges."
+                                   FontSize="20"/>
+                            <Image Source="coup_interdit.png" WidthRequest="400"/>
+                            <Label Text="Il peut poser son cube uniquement sur les point verts." 
+                                   FontSize="20"/>
+                            <Image Source="coup_jouable.png" WidthRequest="400"/>
+                            
+                            <Label Text="Exemple 3" FontSize="25" FontAttributes="Bold"/>
+                            <Label Text="Le joueur beige veut placer son deuxième cube. Il ne peut pas le poser sur les points rouges."
+                                   FontSize="20"/>
+                            <Image Source="coup_interdit_2.png" WidthRequest="400"/>
+                            <Label Text="Mais il peut le poser sur les points verts." 
+                                   FontSize="20"/>
+                            <Image Source="coup_interdit_2.png" WidthRequest="400"/>
+                            
+                            <Label Text="Exemple 4" FontSize="25" FontAttributes="Bold"/>
+                            <Label Text="Situation de fin de partie."
+                                   FontSize="20"/>
+                            <HorizontalStackLayout Spacing="100" HorizontalOptions="Center">
+                                <VerticalStackLayout Spacing="5">
+                                    <Label Text="Victoire par colonne" FontSize="20"/>
+                                    <Image Source="victoire_colone.png" WidthRequest="200"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Spacing="5">
+                                    <Label Text="Victoire par ligne" FontSize="20"/>
+                                    <Image Source="victoire_ligne.png" WidthRequest="200"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Spacing="5">
+                                    <Label Text="Victoire par colonne" FontSize="20"/>
+                                    <Image Source="victoire_carre.png" WidthRequest="200"/>
+                                </VerticalStackLayout>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+            </ScrollView>
+        </Grid>
+    </Grid>
+</local:MasquerLaBarreDeNavigation>

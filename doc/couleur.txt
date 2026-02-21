@@ -1,0 +1,18 @@
+		thème clair							thème sombre
+
+
+
+pièces du jeu
+
+		beige		#F0DCC8					beige		#F0DCC8
+		bordeaux	#861B2D					bordeaux 	#861B2D
+
+
+
+plateau de jeu
+
+		blanc		#FFFFFF					noir		#282b32
+		grisClair	#CCCCCC					grisFonce	#666666
+
+
+

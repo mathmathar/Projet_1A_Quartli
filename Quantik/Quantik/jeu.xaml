@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:MasquerLaBarreDeNavigation xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                                  xmlns:local="clr-namespace:Quantik"
+                                  x:Class="Quantik.Jeu"
+                                  BackgroundColor="{DynamicResource FondEcran1}">
+
+    <Grid RowDefinitions="150, *,5"
+          ColumnDefinitions="400, *, 400"
+          BindingContext="{Binding Partie}">
+        <AbsoluteLayout HeightRequest="200">
+            <Rectangle Fill="{DynamicResource FondEcran1}"
+                       AbsoluteLayout.LayoutBounds="0, 0.52, 400, 105"
+                       AbsoluteLayout.LayoutFlags="PositionProportional"/>
+        </AbsoluteLayout>
+
+        <AbsoluteLayout HeightRequest="100">
+            <Rectangle Fill="{DynamicResource FondEcran1}"
+                       AbsoluteLayout.LayoutBounds="1520, 0.52, 1920, 105"/>
+        </AbsoluteLayout>
+        
+        <AbsoluteLayout HeightRequest="100">
+            <Rectangle Fill="{DynamicResource FondEcran}"
+               AbsoluteLayout.LayoutBounds="1520, 0.52, 1920, 105"/>
+        </AbsoluteLayout>
+
+        <StackLayout Grid.Column="1">
+            <Border BackgroundColor="{DynamicResource FondEcran1}"
+                    Padding="10"
+                    StrokeThickness="0"
+                    Grid.Row="0"
+                    Grid.ColumnSpan="3">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="0,0,50,50"/>
+                </Border.StrokeShape>
+                <Label x:Name="JoueurQuiJoue"
+                       FontSize="52"
+                       FontAttributes="Bold" 
+                       TextColor="{DynamicResource TextCouleur}"
+                       HorizontalOptions="Center" 
+                       TextDecorations="Underline"/>
+            </Border>
+
+            <Border BackgroundColor="{DynamicResource FondEcran1}"
+                    Padding="10"
+                    StrokeThickness="0"
+                    Grid.Row="0"
+                    Grid.ColumnSpan="3"
+                    IsVisible="false"
+                    x:Name="BordureNiveauHautCaseInaccesible">
+                <Border BackgroundColor="DarkGrey"
+                        WidthRequest="420"
+                        x:Name="BordureNiveauBasCaseInaccesible">
+                    <Border.StrokeShape CornerRadius="20">
+                        <RoundRectangle CornerRadius="15"/>
+                    </Border.StrokeShape>
+                    <Label WidthRequest="400"
+                           HeightRequest="30"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center"
+                           x:Name="LabelCaseInaccessible"/>
+                </Border>
+            </Border>
+        </StackLayout>
+
+        <Button Text="Menu"
+                FontSize="38"
+                Style="{StaticResource Bouton}"
+                WidthRequest="300"
+                HeightRequest="75"
+                Margin="0,15,0,0"
+                Clicked="Menu"
+                Grid.Column="0"
+                Grid.Row="0"/>
+
+        <Border Grid.Column="2"
+                Grid.Row="0"
+                Background="DarkGray"
+                MaximumHeightRequest="70"
+                MaximumWidthRequest="70">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10"/>
+            </Border.StrokeShape>
+
+            <Image
+                x:Name="afficherPieceSelectionnee"/>
+        </Border>
+
+
+        <StackLayout Grid.Row="1" Grid.Column="0"
+                     BackgroundColor="{DynamicResource FondEcran1}"
+                     Spacing="20"
+                     Padding="10"
+                     BindingContext="{Binding GestionnaireDeJoueur.Joueur1}">
+            <StackLayout Grid.Row="1"
+                         BackgroundColor="{DynamicResource FondEcran1}"
+                         Padding="10">
+                <Border Stroke="{StaticResource Noir2}"
+                        StrokeThickness="3"
+                        Background="DarkGray"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="10"
+                        WidthRequest="250">
+                    <Label Text="{Binding Pseudonyme}"                           
+                           HorizontalTextAlignment="Center"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Noir}"
+                           VerticalOptions="Center"
+                           FontSize="30"/>
+                </Border>
+            </StackLayout>
+
+            <StackLayout Grid.Row="1"
+                         BackgroundColor="{DynamicResource FondEcran1}"
+                         Padding="10"
+                         Spacing="10">
+                <Border Stroke="{StaticResource Noir2}"
+                        StrokeThickness="3"
+                        Background="DarkGray"
+                        StrokeShape="RoundRectangle 20"
+                        WidthRequest="250"
+                        Margin="0,10">
+
+                    <Button Background="DarkGray"
+                            WidthRequest="240"
+                            HeightRequest="85"
+                            x:Name="CubeJoueur1"
+                            ClassId="cube"
+                            TextColor="{StaticResource Noir}"
+                            FontSize="Medium"
+                            Text="{Binding InventaireModificationBinding[0], StringFormat=' × {0}'}"
+                            IsEnabled="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BoutonCubePieceJoueur1Appuyable}"
+                            Clicked="PieceSelectionnee">
+                    </Button>
+                </Border>
+
+
+                <Border Stroke="{StaticResource Noir2}"
+                        StrokeThickness="3"
+                        Background="DarkGray"
+                        StrokeShape="RoundRectangle 20"
+                        WidthRequest="250"
+                        Margin="0,10">
+
+                    <Button Background="DarkGray"
+                            x:Name="ConeJoueur1"
+                            WidthRequest="240"
+                            HeightRequest="85"
+                            ClassId="cone"
+                            TextColor="{StaticResource Noir}"
+                            FontSize="Medium"
+                            Text="{Binding InventaireModificationBinding[1], StringFormat=' × {0}'}"
+                            IsEnabled="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BoutonConePieceJoueur1Appuyable}"
+                            Clicked="PieceSelectionnee">
+                    </Button>
+                </Border>
+
+
+
+                <Border Stroke="{StaticResource Noir2}"
+                        StrokeThickness="3"
+                        Background="DarkGray"
+                        StrokeShape="RoundRectangle 20"
+                        WidthRequest="250"
+                        Margin="0,10">
+
+                    <Button Background="DarkGray"
+                            x:Name="CylindreJoueur1"
+                            WidthRequest="240"
+                            HeightRequest="85"
+                            ClassId="cylindre"
+                            TextColor="{StaticResource Noir}"
+                            FontSize="Medium"
+                            Text="{Binding InventaireModificationBinding[2], StringFormat=' × {0}'}"
+                            IsEnabled="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BoutonCylindrePieceJoueur1Appuyable}"
+                            Clicked="PieceSelectionnee">
+                    </Button>
+                </Border>
+
+
+                <Border Stroke="{StaticResource Noir2}"
+                        StrokeThickness="3"
+                        Background="DarkGray"
+                        StrokeShape="RoundRectangle 20"
+                        WidthRequest="250"
+                        Margin="0,10">
+
+                    <Button Background="DarkGray"
+                            x:Name="SphereJoueur1"
+                            WidthRequest="240"
+                            HeightRequest="85"
+                            ClassId="sphere"
+                            TextColor="{StaticResource Noir}"
+                            FontSize="Medium"
+                            Text="{Binding InventaireModificationBinding[3], StringFormat=' × {0}'}"
+                            IsEnabled="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BoutonSpherePieceJoueur1Appuyable}"
+                            Clicked="PieceSelectionnee">
+                    </Button>
+                </Border>
+            </StackLayout>
+        </StackLayout>
+
+        <StackLayout Grid.Row="1" Grid.Column="1"
+                     Padding="20" Spacing="20"
+                     BackgroundColor="{DynamicResource FondEcran}">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0"
+                        Grid.Column="0"
+                        Background="#292929"
+                        Stroke="#292929"
+                        StrokeThickness="2"
+                        Padding="10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Button Clicked="PieceJouee"
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                ClassId="12"
+                                Style="{StaticResource BoutonPiece}"
+                                x:Name="Case12"/>
+
+                        <Button Clicked="PieceJouee"
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                ClassId="13"
+                                Style="{StaticResource BoutonPiece}"
+                                x:Name="Case13"/>
+
+                        <Button Clicked="PieceJouee"
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                ClassId="8"
+                                Style="{StaticResource BoutonPiece}"
+                                x:Name="Case8"/>
+
+                        <Button Clicked="PieceJouee"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                ClassId="9"
+                                Style="{StaticResource BoutonPiece}"
+                                x:Name="Case9"/>
+
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="0"
+                        Grid.Column="1"
+                        Background="Grey"
+                        Stroke="Grey"
+                        StrokeThickness="2"
+                        Padding="10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Button Clicked="PieceJouee"
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                ClassId="14"
+                                Style="{StaticResource BoutonPiece}"
+                                x:Name="Case14"/>
+
+                        <Button Clicked="PieceJouee"
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                ClassId="15"
+                                Style="{StaticResource BoutonPiece}"
+                                x:Name="Case15"/>
+
+                        <Button Clicked="PieceJouee"
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                ClassId="10"
+                                Style="{StaticResource BoutonPiece}"
+                                x:Name="Case10"/>
+
+                        <Button Clicked="PieceJouee"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                ClassId="11"
+                                Style="{StaticResource BoutonPiece}"
+                                x:Name="Case11"/>
+
+                    </Grid>
+                </Border>
+                <Border Grid.Row="1"
+                        Grid.Column="0"
+                        Background="Grey"
+                        Stroke="Grey"
+                        StrokeThickness="2"
+                        Padding="10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Button Clicked="PieceJouee"
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                ClassId="4"
+                                Style="{StaticResource BoutonPiece}" 
+                                x:Name="Case4"/>
+
+                        <Button Clicked="PieceJouee"
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                ClassId="5"
+                                Style="{StaticResource BoutonPiece}"
+                                x:Name="Case5"/>
+
+                        <Button Clicked="PieceJouee"
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                ClassId="0"
+                                Style="{StaticResource BoutonPiece}"
+                                x:Name="Case0"/>
+
+                        <Button Clicked="PieceJouee"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                ClassId="1"
+                                Style="{StaticResource BoutonPiece}"
+                                x:Name="Case1"/>
+
+                    </Grid>
+                </Border>
+                <Border Grid.Row="1"
+                        Grid.Column="1"
+                        Background="#292929"
+                        Stroke="#292929"
+                        StrokeThickness="2"
+                        Padding="10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <Button Clicked="PieceJouee"
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                ClassId="6"
+                                Style="{StaticResource BoutonPiece}"
+                                x:Name="Case6"/>
+
+                        <Button Clicked="PieceJouee"
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                ClassId="7"
+                                Style="{StaticResource BoutonPiece}"
+                                x:Name="Case7"/>
+
+                        <Button Clicked="PieceJouee"
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                ClassId="2"
+                                Style="{StaticResource BoutonPiece}"
+                                x:Name="Case2"/>
+
+                        <Button Clicked="PieceJouee"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                ClassId="3"
+                                Style="{StaticResource BoutonPiece}"
+                                x:Name="Case3"/>
+
+                    </Grid>
+                </Border>
+            </Grid>
+        </StackLayout>
+
+        <StackLayout Grid.Row="1" Grid.Column="2"
+                     BackgroundColor="{DynamicResource FondEcran1}"
+                     Spacing="20"
+                     Padding="10"
+                     BindingContext="{Binding GestionnaireDeJoueur.Joueur2}">
+            <StackLayout Grid.Row="1"
+                         BackgroundColor="{DynamicResource FondEcran1}"
+                         Padding="10">
+                <Border Stroke="{StaticResource Noir2}"
+                        StrokeThickness="3"
+                        Background="DarkGray"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="10"
+                        HorizontalOptions="Center"
+                        WidthRequest="250">
+                    <Label Text="{Binding Pseudonyme}"
+                           HorizontalTextAlignment="Center" 
+                           FontAttributes="Bold" 
+                           TextColor="{StaticResource Noir}" 
+                           VerticalOptions="Center" FontSize="30" />
+                </Border>
+            </StackLayout>
+
+            <StackLayout Grid.Row="1"
+                         BackgroundColor="{DynamicResource FondEcran1}"
+                         Padding="10"
+                         Spacing="10">
+                <Border Stroke="{StaticResource Noir2}"
+                        StrokeThickness="3"
+                        Background="DarkGray"
+                        StrokeShape="RoundRectangle 20"
+                        WidthRequest="250"
+                        Margin="0,10">
+
+                    <Button Background="DarkGray"
+                            WidthRequest="240"
+                            HeightRequest="85"
+                            x:Name="CubeJoueur2"
+                            ClassId="cube"
+                            TextColor="{StaticResource Noir}"
+                            FontSize="Medium"
+                            Text="{Binding InventaireModificationBinding[0], StringFormat=' × {0}'}"
+                            IsEnabled="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BoutonCubePieceJoueur2Appuyable}"
+                            Clicked="PieceSelectionnee">
+                    </Button>
+                </Border>
+
+
+                <Border Stroke="{StaticResource Noir2}"
+                        StrokeThickness="3"
+                        Background="DarkGray"
+                        StrokeShape="RoundRectangle 20"
+                        WidthRequest="250"
+                        Margin="0,10">
+
+                    <Button Background="DarkGray"
+                            x:Name="ConeJoueur2"
+                            WidthRequest="240"
+                            HeightRequest="85"
+                            ClassId="cone"
+                            TextColor="{StaticResource Noir}"
+                            FontSize="Medium"
+                            Text="{Binding InventaireModificationBinding[1], StringFormat=' × {0}'}"
+                            IsEnabled="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BoutonConePieceJoueur2Appuyable}"
+                            Clicked="PieceSelectionnee">
+                    </Button>
+                </Border>
+
+
+
+                <Border Stroke="{StaticResource Noir2}"
+                        StrokeThickness="3"
+                        Background="DarkGray"
+                        StrokeShape="RoundRectangle 20"
+                        WidthRequest="250"
+                        Margin="0,10">
+
+                    <Button Background="DarkGray"
+                            x:Name="CylindreJoueur2"
+                            WidthRequest="240"
+                            HeightRequest="85"
+                            ClassId="cylindre"
+                            TextColor="{StaticResource Noir}"
+                            FontSize="Medium"
+                            Text="{Binding InventaireModificationBinding[2], StringFormat=' × {0}'}"
+                            IsEnabled="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BoutonCylindrePieceJoueur2Appuyable}"
+                            Clicked="PieceSelectionnee">
+                    </Button>
+                </Border>
+
+
+                <Border Stroke="{StaticResource Noir2}"
+                        StrokeThickness="3"
+                        Background="DarkGray"
+                        StrokeShape="RoundRectangle 20"
+                        WidthRequest="250"
+                        Margin="0,10">
+
+                    <Button Background="DarkGray"
+                            x:Name="SphereJoueur2"
+                            WidthRequest="240"
+                            HeightRequest="85"
+                            ClassId="sphere"
+                            TextColor="{StaticResource Noir}"
+                            FontSize="Medium"
+                            Text="{Binding InventaireModificationBinding[3], StringFormat=' × {0}'}"
+                            IsEnabled="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BoutonSpherePieceJoueur2Appuyable}"
+                            Clicked="PieceSelectionnee">
+                    </Button>
+                </Border>
+            </StackLayout>
+        </StackLayout>
+    </Grid>
+</local:MasquerLaBarreDeNavigation>

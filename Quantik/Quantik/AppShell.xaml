@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Quantik.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Quantik"
+    Shell.FlyoutBehavior="Flyout"
+    Title="Quantik">
+
+    <!--<ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:Accueil}"
+        Route="Accueil"/>
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:DebutPartie}"
+        Route="DebutPartie"/>
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:Jeu}"
+        Route="Jeu"/>-->
+
+</Shell>

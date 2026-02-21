@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+					xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+					x:Class="Quantik.Resources.Styles.Dictionary1">
+
+
+    <Style x:Key="Bouton" TargetType="Button">
+		<Setter Property="BackgroundColor" Value="{DynamicResource FondEcran}"/>
+		<Setter Property="TextColor" Value="{StaticResource Noir}"/>
+		<Setter Property="BorderWidth" Value="4" />
+		<Setter Property="BorderColor" Value="{StaticResource Noir}" />
+		<Setter Property="CornerRadius" Value="15" />
+
+		<Setter Property="VisualStateManager.VisualStateGroups">
+			<VisualStateGroupList>
+				<VisualStateGroup Name="CommonStates">
+
+					<VisualState Name="Normal">
+						<VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{DynamicResource FondEcran}"/>
+						</VisualState.Setters>
+					</VisualState>
+					<VisualState Name="PointerOver">
+						<VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{DynamicResource FondEcran1}"/>
+                            <Setter Property="TextColor" Value="{DynamicResource TextCouleur}"/>
+						</VisualState.Setters>
+					</VisualState>
+					<VisualState Name="Pressed">
+						<VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{DynamicResource FondEcran1}"/>
+							<Setter Property="TextColor" Value="{StaticResource Blanc}"/>
+						</VisualState.Setters>
+					</VisualState>
+				</VisualStateGroup>
+			</VisualStateGroupList>
+		</Setter>
+	</Style>
+
+    <Style x:Key="BoutonInverse" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource Beige}"/>
+        <Setter Property="TextColor" Value="{StaticResource Noir}"/>
+        <Setter Property="BorderWidth" Value="4" />
+        <Setter Property="BorderColor" Value="{StaticResource Noir}" />
+        <Setter Property="CornerRadius" Value="15" />
+
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup Name="CommonStates">
+
+                    <VisualState Name="Normal">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{DynamicResource FondEcran1}"/>
+                            <Setter Property="TextColor" Value="{DynamicResource FondEcran}"/>
+                        </VisualState.Setters>
+                    </VisualState>
+                    
+                    <VisualState Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{DynamicResource FondEcran}"/>
+                            <Setter Property="TextColor" Value="{DynamicResource FondEcran1}"/>
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
+    <Style x:Key="BoutonPiece" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource BlancGris}"/>
+		<Setter Property="TextColor" Value="{StaticResource Noir}"/>
+		<Setter Property="BorderWidth" Value="3" />
+		<Setter Property="BorderColor" Value="{StaticResource Blanc}" />
+		<Setter Property="CornerRadius" Value="100" />
+		<Setter Property="HeightRequest" Value="125"/>
+		<Setter Property="WidthRequest" Value="125"/>
+        <Setter Property="Margin" Value="5"/>
+        <Setter Property="VisualStateManager.VisualStateGroups">
+			<VisualStateGroupList>
+				<VisualStateGroup Name="CommonStates">
+
+					<VisualState Name="Normal">
+						<VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{StaticResource BlancGris}"/>
+						</VisualState.Setters>
+					</VisualState>
+					<VisualState Name="PointerOver">
+						<VisualState.Setters>
+							<Setter Property="BackgroundColor" Value="{StaticResource Noir}"/>
+							<Setter Property="TextColor" Value="{StaticResource Blanc}"/>
+						</VisualState.Setters>
+					</VisualState>
+					<VisualState Name="Pressed">
+						<VisualState.Setters>
+							<Setter Property="BackgroundColor" Value="#292929"/>
+							<Setter Property="TextColor" Value="{StaticResource Blanc}"/>
+						</VisualState.Setters>
+					</VisualState>
+				</VisualStateGroup>
+			</VisualStateGroupList>
+		</Setter>
+	</Style>
+
+	<Style x:Key="BoutonSelectionPiece" TargetType="Button">
+		<Setter Property="BackgroundColor" Value="{StaticResource Blanc}"/>
+		<Setter Property="TextColor" Value="{StaticResource Noir}"/>
+		<Setter Property="BorderWidth" Value="3" />
+		<Setter Property="BorderColor" Value="{StaticResource Blanc}" />
+		<Setter Property="CornerRadius" Value="100" />
+
+		<Setter Property="VisualStateManager.VisualStateGroups">
+			<VisualStateGroupList>
+				<VisualStateGroup Name="CommonStates">
+
+					<VisualState Name="Normal">
+						<VisualState.Setters>
+							<Setter Property="BackgroundColor" Value="{StaticResource Blanc}"/>
+						</VisualState.Setters>
+					</VisualState>
+					<VisualState Name="PointerOver">
+						<VisualState.Setters>
+							<Setter Property="BackgroundColor" Value="{StaticResource Noir}"/>
+							<Setter Property="TextColor" Value="{StaticResource Blanc}"/>
+						</VisualState.Setters>
+					</VisualState>
+					<VisualState Name="Pressed">
+						<VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{StaticResource Noir2}"/>
+							<Setter Property="TextColor" Value="{StaticResource Blanc}"/>
+						</VisualState.Setters>
+					</VisualState>
+				</VisualStateGroup>
+			</VisualStateGroupList>
+		</Setter>
+	</Style>
+
+    <Style TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource NoirTexte}"/>
+    </Style>
+</ResourceDictionary>

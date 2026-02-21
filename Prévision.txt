@@ -1,0 +1,77 @@
+- pages
+- contexte
+- ...
+
+
+# pages
+    - page d'accueil
+    - page de jeu
+    - page de règles
+    - page de sauvegarde (historique)
+    - page de paramètre
+    - page crédit
+
+
+
+# page d'accueil
+    - jouer
+    - historique (accéder à la page des sauvegardes)
+    - paramètre
+    - règle
+
+
+
+# page de jeu
+    - page de début de partie
+        - adversaire (noms de joueur (uniques) (connexion))
+            - joueur
+                - nouveau joueur
+                - joueur existant
+            - intelligence artificielle
+    - page de pause
+    - page de fin de partie
+
+
+
+# page de règles
+    - en français
+    - en anglais
+    - ...
+
+
+# historique
+    - parties passées
+        - x dernières parties visibles
+        - parties précédentes visibles après appui sur bouton
+    - classement // statistiques (en fonction de tous les joueurs)
+        - tous les joueurs (en fonction du temps)
+        - nombre de coup joué
+        - nombre de partie gagnée
+        - barre de recherche pour les statistiques d'un joueur
+
+
+# page de paramètre
+    - thème
+        - clair
+            - interface
+                - blanc
+                - beige
+            - blanc et gris clair
+                - plateau
+        - sombre
+            - interface
+                - noir
+                - bordeaux
+            - noir et gris sombre
+                - plateau
+        - les deux
+            - beige et bordeaux
+                - pièces
+        - daltonisme
+    - supprimer un joueur
+    - changer le pseudo
+    - son
+        - activation
+        - volume
+    - langue
+    - temps visible, caché

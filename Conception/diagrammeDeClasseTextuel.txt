@@ -1,0 +1,243 @@
+@startuml
+class Programme {
+
+}
+
+class Partie {
+  - duree : int
+  - nombreDeCoup : int
+  + FinDeLaPartie : void
+  + ChargerPiece : void
+}
+
+class GestionnaireDeJoueur {
+	+ AdversaireChoisiVerification() : bool
+  + PseudonymesChoisisVerification() : void
+  + PseudonymeChoisiAutoriseVerification() : int
+  + PseudonymeChoisiInexistantVerification() : int
+  + PseudonymesChoisisDifferentsVerification() : bool
+  + CouleursChoisiesVerification() : void
+  + CouleurChoisieAutoriseeVerification() : bool
+  + CouleursChoisiesDifferentesVerification() : bool
+  + JoueurQuiCommenceLaPartieVerification() : bool
+  + CouleurDuRobot() : string
+  + InitialiserJoueurs() : void
+  + ChangerJoueur() : void 
+}
+
+class JoueurEnPartie {
+  - pseudonyme : string
+  - couleur : string
+  - inventaire : int[]
+    + SelectionnerPiece() : Piece {abstract}
+  + InventaireEstVide() : bool
+  + PoserPiece() : Coordonnee {abstract}
+  + DecrementerInventaire() : void
+}
+
+class Humain {
+  + SelectionnerPiece() : Piece
+  + PoserPiece() : Coordonnee
+}
+
+class Robot {
+  + SelectionnerPiece() : Piece
+  + PoserPiece() : Coordonnee
+}
+
+class PoserPieceVerification {
+  + LigneAccessibleVerification() : bool
+  + ColonneAccessibleVerification() : bool
+  + RegionAccessibleVerification() : bool
+  + CaseAccessibleVerification() : bool
+  + PoserUnePieceVerification() : bool
+}
+
+class ConvertisseurCoordonneeTableau {
+  + Convertisseur() : int
+  + ConvertisseurInverseX() : int
+  + ConvertisseurInverseY() : int
+  + ConvertisseurInverse() : Coordonnee
+}
+
+struct Coordonnee {
+  - x : int
+  - y : int
+}
+
+class Plateau {
+  - grille : Piece[]
+  + RecevoirPiece() : void
+  + RetournerPiece() : Piece
+  + DessinerLePlateau() : void
+}
+
+class Piece {
+  - forme : string
+  - couleur : string
+}
+
+class VictoireVerification {
+  + LigneVictoireVerification() : bool
+  + ColonneVictoireVerification() : bool
+  + RegionVictoireVerification() : bool
+  + AbsolueVictoireVerification() : bool
+  + VictoireDUnJoueur() : bool
+}
+
+class PieceAAfficher {
+  - nombreDePiece : int
+  - nomDeLImageDeLaPiece : string
+}
+
+struct Date {
+  - jour : int
+  - mois : int
+  - annee : int
+}
+
+interface IChargeur {
+  + ChargementHistoriquePartie() : PartieJouee List<PartieJouee>
+  + ChargementJoueur() : Joueur List<Joueur>
+  + ChargementPseudonymeInterdit() : string string[]
+}
+
+class ChargeurStub {
+  + ChargementHistoriquePartie() : PartieJouee List<PartieJouee>
+  + ChargementJoueur() : Joueur List<Joueur>
+  + ChargementPseudonymeInterdit() : string string[]
+}
+
+
+class Joueur {
+  - pseudonyme : string
+  - nbPartie : int
+}
+
+class PartieJouee {
+  - nombreCoupsJoues : int
+  - partieFinie : bool
+}
+
+
+class Enregistreur {      
+	- dossierDonnees : string
+	+ EnregistrementHistoriquePartie : void
+  + EnregistrementJoueur : void
+  + EnregistrementPseudonymeInterdit : void
+}
+
+class Chargeur {
+  - dossierDonnees : string
+	+ ChargementHistoriquePartie() : PartieJouee List<PartieJouee>
+  + ChargementJoueur() : Joueur List<Joueur>
+	+ ChargementPseudonymeInterdit() : string string[]
+}
+
+class GestionnaireDeDonnee {
+	- PseudonymeInterdit : string[]
+  + Sauvegarde() : void
+  + AjoutPartieJouees() : void
+  + AjoutJoueurs() : void
+  + AjoutPseudonymeInterdit() : void
+  + SuppressionPartieJouees() : bool
+  + SuppressionJoueurs() : bool
+  + SuppressionPseudonymeInterdit() : bool
+}
+
+class Historique {
+  + AfficherUnePartie : void
+  + SupprimerUnJoueur : void
+  + SupprimerUnePartie : void
+}
+
+class Parametre {
+  - theme : string
+  - themePossible : string[]
+  + ChangerLeThemeDeCouleur : void
+}
+
+class Regle {
+  - regle : string[]
+  + AfficherLaRegle : void
+}
+
+class Credit {
+  - nomsDesCreateurs : string[]
+  + AfficherUnCredit : void
+}
+
+
+
+
+
+Programme --> Partie
+Programme --> GestionnaireDeDonnee
+Programme --> GestionnaireDeJoueur
+Programme --> Parametre
+Programme --> Regle
+Programme --> Credit
+
+Partie --> GestionnaireDeJoueur
+Partie --> Plateau
+Partie --> VictoireVerification
+Partie --> "date" Date
+Partie --> "pieceDuJoueur" PieceAAfficher : *
+Partie --> Parametre
+
+GestionnaireDeJoueur --> "joueur1" JoueurEnPartie
+GestionnaireDeJoueur --> "joueur2" JoueurEnPartie
+GestionnaireDeJoueur --> "joueurCourant" JoueurEnPartie
+GestionnaireDeJoueur --> GestionnaireDeDonnee
+
+JoueurEnPartie --> Plateau
+JoueurEnPartie --> Piece
+JoueurEnPartie --> PoserPieceVerification
+JoueurEnPartie --> Coordonnee
+
+Humain --|> JoueurEnPartie
+Robot --|> JoueurEnPartie
+
+
+
+Plateau --> ConvertisseurCoordonneeTableau
+Plateau --> "grille" Piece : *
+
+ConvertisseurCoordonneeTableau --> Coordonnee
+
+ChargeurStub ..|> IChargeur
+Chargeur ..|> IChargeur
+GestionnaireDeDonnee --> "enregistreur" Enregistreur
+GestionnaireDeDonnee --> "chargeur" IChargeur
+GestionnaireDeDonnee --> "partieJouee" PartieJouee : *
+GestionnaireDeDonnee --> "joueur" Joueur : *
+
+Piece <-- PieceAAfficher
+
+PartieJouee --> "joueur1" JoueurEnPartie
+PartieJouee --> "joueur2" JoueurEnPartie
+PartieJouee --> "joueurCourant" JoueurEnPartie
+PartieJouee --> Partie
+
+PoserPieceVerification --> ConvertisseurCoordonneeTableau
+VictoireVerification --> ConvertisseurCoordonneeTableau
+
+Historique --> GestionnaireDeDonnee
+Historique --> "joueur" Joueur : *
+Historique --> "partieJouee" PartieJouee : *
+
+Parametre --> GestionnaireDeDonnee
+
+
+
+
+
+hide circle
+allowmixing
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #ffffb9
+skinparam classBorderColor #800000
+skinparam classArrowColor #800000
+skinparam classFontColor #black
+skinparam classFontName Tahoma
+@enduml

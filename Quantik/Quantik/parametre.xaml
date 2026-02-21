@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:MasquerLaBarreDeNavigation xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        xmlns:local="clr-namespace:Quantik"
+        x:Class="Quantik.Parametre">
+
+    <Grid RowDefinitions="100,*,100" ColumnDefinitions="Auto,*,Auto" >
+
+        <Rectangle Background="{DynamicResource FondEcran}" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="5" Grid.RowSpan="5"/>
+
+        <Border BackgroundColor="{DynamicResource FondEcran1}"
+                Padding="10" 
+                StrokeThickness="0" 
+                Grid.Row="0" 
+                Grid.ColumnSpan="3"
+                WidthRequest="1200">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0, 0, 0, 50"/>
+            </Border.StrokeShape>
+            <Label Text="Paramètres" 
+                   FontSize="52"
+                   FontAttributes="Bold" 
+                   TextColor="{DynamicResource TextCouleur}"
+                   HorizontalOptions="Center"
+                   TextDecorations="Underline"/>
+        </Border>
+
+        <VerticalStackLayout Grid.Column="0" 
+                             Grid.Row="0" 
+                             Grid.RowSpan="4" 
+                             Spacing="75" 
+                             BackgroundColor="{DynamicResource FondEcran1}" 
+                             Padding="50">
+            
+            <Button Text="Menu"
+                    FontSize="38" 
+                    Style="{StaticResource Bouton}"
+                    WidthRequest="300"
+                    HeightRequest="75"
+                    Clicked="Menu"/>
+
+            <Button Text="Thème"
+                    FontSize="38"  
+                    Style="{StaticResource Bouton}"
+                    WidthRequest="300"
+                    HeightRequest="75"
+                    Margin="0,150,0,0"
+                    Clicked="ScrollTheme"/>
+
+
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" 
+              Grid.Column="1">
+            <ScrollView x:Name="ScrollView" Margin="10">
+                <VerticalStackLayout x:Name="ContentLayout" 
+                                     Padding="20" 
+                                     Spacing="20">
+
+                    <!-- Thème -->
+                    <Border x:Name="ThemeSection" 
+                            Stroke="Black" 
+                            StrokeThickness="3">
+                        <VerticalStackLayout Background="LightGrey" 
+                                             Padding="50" 
+                                             Spacing="25">
+                            <Label Text="Thème :" 
+                                   FontSize="30" 
+                                   FontAttributes="Bold"
+                                   TextColor="{DynamicResource Noir2}"/>
+                            
+                            <Label Text="Choisir un Thème :"
+                                   TextColor="{DynamicResource Noir2}"/>
+                            <Picker x:Name="picker"
+                                    SelectedIndexChanged="picker_SelectedIndexChanged"
+                                    TextColor="{DynamicResource Noir2}"
+                                    BackgroundColor="{DynamicResource FondEcran}" >
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>Clair</x:String>
+                                        <x:String>Sombre</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                            </Picker>
+                        </VerticalStackLayout>
+                    </Border>
+                    
+                </VerticalStackLayout>
+                
+            </ScrollView>
+        </Grid>
+    </Grid>
+</local:MasquerLaBarreDeNavigation>

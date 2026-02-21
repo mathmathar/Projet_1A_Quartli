@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Quantik.Resources.Styles.CouleursSombre">
+    
+    <Color x:Key="Blanc">#FFFFFF</Color>
+    <Color x:Key="Noir">#282b32</Color>
+    <Color x:Key="Noir2">#2C2C2C</Color>
+    <Color x:Key="GrisClair">#CCCCCC</Color>
+    <Color x:Key="BlancGris">#EEEEEE</Color>
+    <Color x:Key="GrisFonce">#666666</Color>
+    <Color x:Key="Beige">#FFE9D4</Color>
+    <Color x:Key="BeigeFonce">#F1DCC8</Color>
+    <Color x:Key="Bordeaux">#CE0616</Color>
+    <Color x:Key="BordeauxFonce">#820109</Color>
+    <Color x:Key="FondEcran">#666666</Color>
+    <Color x:Key="FondEcran1">#222222</Color>
+    <Color x:Key="TextCouleur">#820109</Color>
+
+</ResourceDictionary>

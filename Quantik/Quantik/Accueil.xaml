@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<local:MasquerLaBarreDeNavigation xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        xmlns:local="clr-namespace:Quantik"
+        x:Class="Quantik.Accueil"
+        BackgroundColor="{DynamicResource FondEcran}">
+
+    <Grid RowDefinitions="100,*,100" ColumnDefinitions="Auto,*,Auto">
+
+        <Border BackgroundColor="{DynamicResource FondEcran1}"
+                Padding="10" 
+                StrokeThickness="0" 
+                Grid.Row="0" 
+                Grid.ColumnSpan="3"
+                WidthRequest="800">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,50,50"/>
+            </Border.StrokeShape>
+            <Label Text="QUARTLI" 
+                   FontSize="52"
+                   FontAttributes="Bold" 
+                   TextColor="{DynamicResource TextCouleur}"
+                   HorizontalOptions="Center" 
+                   TextDecorations="Underline"/>
+        </Border>
+
+        <VerticalStackLayout Grid.Row="1" 
+                             Grid.ColumnSpan="3" 
+                             VerticalOptions="Center">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+
+
+                <VerticalStackLayout Grid.Column="0" 
+                                     Spacing="200"  
+                                     Padding="100,100,0,100" 
+                                     VerticalOptions="Center">
+                    <Button Text="Jouer"
+                            FontSize="38"
+                            FontAttributes="Bold"
+                            Style="{StaticResource Bouton}"
+                            HorizontalOptions="Start"
+                            WidthRequest="300"
+                            HeightRequest="100"
+                            Clicked="Jouer"/>
+                    
+                    <Button Text="Quitter"
+                            FontSize="38"
+                            FontAttributes="Bold"
+                            Style="{StaticResource Bouton}"
+                            HorizontalOptions="Start"
+                            WidthRequest="300"
+                            HeightRequest="100"
+                            Clicked="Quitter"/>
+                </VerticalStackLayout>
+
+               
+                <Image Source="quartli.png"
+                       Grid.Column="1"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       HeightRequest="700"/>
+
+              
+                <VerticalStackLayout Grid.Column="2" Spacing="200" Padding="0,100,100,100" VerticalOptions="Center">
+                    <Button Text="Historique"
+                            FontAttributes="Bold"
+                            FontSize="38"
+                            Style="{StaticResource Bouton}"
+                            WidthRequest="300"
+                            HeightRequest="100"
+                            HorizontalOptions="End"
+                            Clicked="Historique"/>
+                    <Button Text="Règle"
+                            ImageSource="logo_regle.png"
+                            ContentLayout="Right, 10"
+                            FontAttributes="Bold"
+                            FontSize="38"
+                            Style="{StaticResource Bouton}"
+                            WidthRequest="300"
+                            HeightRequest="100"
+                            HorizontalOptions="End"
+                            Clicked="Regle"/>
+                </VerticalStackLayout>
+
+            </Grid>
+        </VerticalStackLayout>
+
+
+        <Grid Grid.Row="2" 
+              Grid.ColumnSpan="3" 
+              Padding="10" 
+              BackgroundColor="{DynamicResource FondEcran1}" 
+              ColumnDefinitions="Auto,*,Auto">
+            <Button Text="Paramètre" 
+                    ImageSource="logo_param.png"
+                    ContentLayout="Right, 10"
+                    FontSize="20"
+                    Style="{StaticResource Bouton}" 
+                    Grid.Column="0"
+                    WidthRequest="200"
+                    HeightRequest="50"
+                    Margin="100,0,0,0"
+                    HorizontalOptions="Start"
+                    Clicked="Parametre"/>
+            <Button Text="Crédit" 
+                    FontSize="20"
+                    Padding="5"
+                    Style="{StaticResource Bouton}"
+                    Grid.Column="2"
+                    WidthRequest="150"
+                    HeightRequest="50"
+                    Margin="0,0,100,0"
+                    HorizontalOptions="End"
+                    Clicked="Credit"/>
+        </Grid>
+
+    </Grid>
+
+</local:MasquerLaBarreDeNavigation>
